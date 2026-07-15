@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ua7do3emprk2"]
+
+[ext_resource type="Script" uid="uid://jqj7jiksvtwj" path="res://Scripts/punch.gd" id="1_h8w4d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h8w4d"]
+size = Vector3(1, 0.848793, 1.5793457)
+
+[node name="Punch" type="Node3D" unique_id=1806635783]
+script = ExtResource("1_h8w4d")
+
+[node name="StrikeZone" type="Area3D" parent="." unique_id=2134965212]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StrikeZone" unique_id=1085305760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2612877, -1.029419)
+shape = SubResource("BoxShape3D_h8w4d")
+
+[connection signal="body_entered" from="StrikeZone" to="." method="_on_strike_zone_body_entered"]

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b5tpj0qil2heh"]
+
+[ext_resource type="Script" uid="uid://b2kv25ulxk0cu" path="res://Scripts/ui.gd" id="1_jxero"]
+
+[node name="UI" type="Control" unique_id=776069681]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_jxero")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1344032874]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="SpeedLabel" type="Label" parent="VBoxContainer" unique_id=1689504404]
+layout_mode = 2
+text = "Speed"
+
+[node name="FpsLabel" type="Label" parent="VBoxContainer" unique_id=555753121]
+layout_mode = 2
+text = "Fps"
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=213961542]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="CenterContainer" unique_id=1483163383]
+custom_minimum_size = Vector2(4, 4)
+layout_mode = 2
+mouse_filter = 2

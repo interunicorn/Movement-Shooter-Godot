@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://rx0drpt0p143"]
+
+[ext_resource type="Script" uid="uid://bgbxmn0tmd3do" path="res://Scripts/player.gd" id="1_v0iea"]
+[ext_resource type="PackedScene" uid="uid://ua7do3emprk2" path="res://Scenes/punch.tscn" id="2_cvnsp"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_osyg2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_osyg2"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=476285434]
+script = ExtResource("1_v0iea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1600066935]
+mesh = SubResource("CapsuleMesh_osyg2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1275431098]
+shape = SubResource("CapsuleShape3D_osyg2")
+
+[node name="Head" type="Node3D" parent="." unique_id=1406434343]
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=345682061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5340571, 0)
+
+[node name="WeaponManager" type="Node3D" parent="Head" unique_id=1943377639]
+
+[node name="Punch" parent="Head/WeaponManager" unique_id=499100785 instance=ExtResource("2_cvnsp")]
+
+[node name="DashTime" type="Timer" parent="." unique_id=1347503757]
+wait_time = 0.1
+one_shot = true
+
+[node name="DashCooldown" type="Timer" parent="." unique_id=2071649345]
+one_shot = true
+
+[node name="WallRaycastLeft" type="RayCast3D" parent="." unique_id=517387020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5258675, 0)
+target_position = Vector3(-1, 0, 0)
+
+[node name="WallRaycastRight" type="RayCast3D" parent="." unique_id=2072842988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5258675, 0)
+target_position = Vector3(1, 0, 0)
+
+[node name="SlopeRaycast" type="RayCast3D" parent="." unique_id=1563997458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.30773443, 0)
+
+[connection signal="timeout" from="DashTime" to="." method="_on_dash_time_timeout"]
+[connection signal="timeout" from="DashCooldown" to="." method="_on_dash_cooldown_timeout"]
